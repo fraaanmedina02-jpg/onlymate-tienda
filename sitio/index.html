@@ -152,6 +152,8 @@ section[id]{scroll-margin-top:110px}
 .prod{background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:6px 6px 0 var(--shadow);display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .prod .foto{position:relative;aspect-ratio:1/1;background:var(--surface-2);border-bottom:var(--bw) solid var(--line);display:grid;place-items:center}
 .prod .foto svg{width:62%;height:62%}
+.sin-foto{display:grid;place-items:center;width:100%;height:100%;min-height:44px;font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--muted,#6B6570);text-align:center;padding:4px;box-sizing:border-box}
+.om-mini .sin-foto,.fmc-f .sin-foto{font-size:10px}
 .prod .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block}
 .prod .foto .badge{z-index:1}
 .prod .foto .f2{opacity:0;transition:opacity .25s}
@@ -1045,7 +1047,7 @@ const selOut={};
 function modeloOut(k,items){const p0=items[0],vb=VISTA[p0.pid]||{},uds=items.reduce((s,x)=>s+x.s,0),desde=Math.min.apply(null,items.map(x=>x.p));
   const i=selOut[k]==null||selOut[k]>=items.length?-1:selOut[k],u=i>=0?items[i]:null;
   const fotoComun=vb.img?'<img src="'+esc(vb.img)+'" alt="'+esc(p0.n)+'" loading="lazy">':svg(p0.t,p0.col);
-  const fotoDe=p=>p.fotoPropia?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+' con su falla" loading="lazy">':svg(p.t,p.col)+'<span class="om-pronto">Foto pronto</span>';
+  const fotoDe=p=>p.fotoPropia?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+' con su falla" loading="lazy">':svg(p.t,p.col);
   const fs=u?(u.fotoPropia?[u.img,u.img2].filter(Boolean):[]):[vb.img,vb.img2].filter(Boolean),fk=k+":"+i,fi=Math.min(fotoOut[fk]||0,Math.max(fs.length-1,0));
   const flecha=(d,t)=>'<button type="button" class="om-fl '+(d<0?"izq":"der")+'" data-omf="'+esc(fk)+'" data-d="'+d+'" aria-label="'+t+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?"M15 6l-6 6 6 6":"M9 6l6 6-6 6")+'"/></svg></button>';
   const grande=fs.length?fs.map((f,j)=>'<img class="om-f'+(j===fi?" on":"")+'" src="'+esc(f)+'" alt="'+esc(p0.n)+(u?" con su falla":"")+'" loading="lazy">').join("")+(fs.length>1?flecha(-1,"Foto anterior")+flecha(1,"Foto siguiente")+'<span class="om-cont">'+(fi+1)+" / "+fs.length+"</span>":""):(u?fotoDe(u):fotoComun);
@@ -1086,7 +1088,8 @@ const ILU={
  yerbera:c=>'<rect x="32" y="30" width="56" height="78" rx="10" style="fill:'+c+';'+st(6)+'"/><rect x="28" y="20" width="64" height="16" rx="6" style="fill:#C9CDD2;'+st(5)+'"/><path d="M 80 20 L 96 8" style="'+st(6)+'"/><path d="M 60 88 C 48 82 49 70 60 64 C 71 70 72 82 60 88 Z" style="fill:'+B+'"/>',
  apoya:c=>'<ellipse cx="60" cy="74" rx="44" ry="18" style="fill:'+c+';'+st(6)+'"/><ellipse cx="60" cy="66" rx="24" ry="9" style="fill:'+B+';'+st(4)+'"/>'
 };
-const svg=(t,c)=>'<svg viewBox="0 0 120 120" role="img" aria-hidden="true">'+(ILU[t]||ILU.yerbera)(c)+'</svg>';
+/* sin foto: recuadro liso, sin dibujo */
+const svg=(t,c)=>'<span class="sin-foto">Foto pronto</span>';
 
 const fmt=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
 const money=v=>fmt.format(v);
