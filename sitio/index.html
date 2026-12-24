@@ -1063,7 +1063,7 @@ function modeloOut(k,items){const p0=items[0],vb=VISTA[p0.pid]||{},uds=items.red
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-oms]");if(!b)return;selOut[b.dataset.oms]=+b.dataset.i;pintar()});
 /* flechitas de la foto: cambian de foto sin abrir la ficha */
 /* encuadre por foto: las fotos verticales del celular se recortan en cuadrado; acá se dice dónde queda el mate en cada una para que salga centrado (vertical: 0% arriba, 100% abajo) */
-const POS={"mate-galleta-1.jpg":"50% 80%","mate-galleta-2.jpg":"50% 75%","out008-1.jpg":"50% 54%","out008-2.jpg":"50% 71%","out003-1.jpg":"50% 68%","out003-2.jpg":"50% 48%","out004-1.jpg":"50% 60%","out004-2.jpg":"50% 72%","torpedo-uruguayo-2.jpg":"50% 50%","camionero-bajo-1.jpg":"50% 80%","camionero-bajo-2.jpg":"50% 64%"};
+const POS={"lata-yerbera-baldo-1.jpg":"50% 49%","mate-galleta-1.jpg":"50% 80%","mate-galleta-2.jpg":"50% 75%","out008-1.jpg":"50% 54%","out008-2.jpg":"50% 71%","out003-1.jpg":"50% 68%","out003-2.jpg":"50% 48%","out004-1.jpg":"50% 60%","out004-2.jpg":"50% 72%","torpedo-uruguayo-2.jpg":"50% 50%","camionero-bajo-1.jpg":"50% 80%","camionero-bajo-2.jpg":"50% 64%"};
 const encuadrar=im=>{const k=(im.getAttribute("src")||"").split("/").pop();if(POS[k])im.style.objectPosition=POS[k]};
 document.addEventListener("load",e=>{if(e.target&&e.target.tagName==="IMG")encuadrar(e.target)},true);
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.tagName==="IMG")encuadrar(n);n.querySelectorAll&&n.querySelectorAll("img").forEach(encuadrar)}))).observe(document.body,{childList:true,subtree:true});
